@@ -1,0 +1,2627 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نورِ مدینہ | مکمل رہنمائی</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Poppins:wght@300;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ========== ROOT VARIABLES ========== */
+        :root {
+            --primary: #064e3b;
+            --secondary: #059669;
+            --accent: #d4af37;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            background-color: var(--bg-light);
+            color: #1e293b;
+            line-height: 2.2;
+            overflow-x: hidden;
+        }
+
+        /* ========== HEADER STYLING ========== */
+        header {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.98) 0%, rgba(5, 150, 105, 0.95) 100%);
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent), #f4d03f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            animation: glow 2s ease-in-out infinite;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+                transform: scale(1);
+            }
+
+            50% {
+                box-shadow: 0 0 35px rgba(212, 175, 55, 0.8);
+                transform: scale(1.05);
+            }
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-text h1 {
+            font-size: 2rem;
+            color: white;
+            font-weight: 700;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.15rem;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: right 0.4s ease;
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        .nav-menu a:hover::before {
+            right: 0;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            padding: 12px 45px 12px 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1rem;
+            width: 250px;
+            transition: all 0.4s ease;
+            direction: rtl;
+        }
+
+        .search-box:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.25);
+            border-color: var(--accent);
+            width: 320px;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .search-box::placeholder {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 1.3rem;
+            pointer-events: none;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: var(--accent);
+            border: none;
+            color: var(--primary);
+            font-size: 1.8rem;
+            padding: 12px 18px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .menu-toggle:hover {
+            transform: rotate(90deg);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5);
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                url('https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(5, 150, 105, 0.1) 0%, transparent 50%);
+            animation: patternMove 20s ease-in-out infinite;
+        }
+
+        @keyframes patternMove {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            50% {
+                transform: translate(20px, 20px);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.7);
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        #live-clock {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-family: 'Poppins', sans-serif;
+            color: var(--accent);
+            margin: 25px 0;
+            direction: ltr;
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+            animation: pulse 2s ease-in-out infinite;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.05);
+                opacity: 0.95;
+            }
+        }
+
+        #live-date {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            margin-bottom: 40px;
+            opacity: 0.95;
+            direction: rtl;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .prayer-dashboard {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .prayer-time {
+            padding: 25px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prayer-time::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.3) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .prayer-time:hover::before {
+            transform: scale(1);
+        }
+
+        .prayer-time:hover {
+            background: rgba(5, 150, 105, 0.4);
+            transform: translateY(-10px) scale(1.05);
+            border-color: var(--accent);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .prayer-time h4 {
+            margin: 0 0 10px 0;
+            color: var(--accent);
+            font-size: 1.4rem;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .prayer-time p {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            direction: ltr;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 3px solid var(--accent);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 3px;
+            animation: scrollDown 2s infinite;
+        }
+
+        @keyframes scrollDown {
+            0% {
+                top: 10px;
+                opacity: 1;
+            }
+
+            100% {
+                top: 30px;
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* ========== CONTAINER ========== */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: var(--white);
+            padding: 50px 40px;
+            margin-bottom: 50px;
+            border-radius: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+            border-right: 8px solid var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            border-bottom: 4px solid var(--accent);
+            display: inline-block;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 2.2;
+            margin-bottom: 15px;
+        }
+
+        /* ========== HADITH SECTION ========== */
+        #hadith-section {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        #hadith-box {
+            background: linear-gradient(135deg, #fffaf0 0%, #fff5e1 100%);
+            border: 3px dashed var(--accent);
+            padding: 40px;
+            border-radius: 25px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hadith-box::before {
+            content: '☪';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 6rem;
+            color: rgba(212, 175, 55, 0.1);
+        }
+
+        #hadith-text {
+            font-size: 1.7rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        #hadith-ref {
+            color: #666;
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ========== HIGHLIGHT BOX ========== */
+        .highlight-box {
+            background: linear-gradient(135deg, #e6fffa 0%, #d4f1f4 100%);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border-right: 6px solid var(--secondary);
+            box-shadow: 0 5px 20px rgba(5, 150, 105, 0.1);
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--secondary);
+            text-align: center;
+            display: block;
+            margin: 20px 0;
+            line-height: 2;
+            direction: rtl;
+        }
+
+        /* ========== PROPHET GRID ========== */
+        .prophet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border-top: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ========== NAMAZ GRID ========== */
+        .namaz-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .namaz-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
+            border: 2px solid #e2e8f0;
+            padding: 30px;
+            border-radius: 25px;
+            border-top: 6px solid var(--secondary);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .namaz-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-top-color: var(--accent);
+        }
+
+        /* ========== DUA SECTION ========== */
+        .dua-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .dua-card {
+            background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%);
+            padding: 30px;
+            border-radius: 25px;
+            border: 2px solid #dcfce7;
+            border-left: 6px solid var(--secondary);
+            transition: all 0.4s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dua-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(5, 150, 105, 0.05) 0%, transparent 70%);
+            transition: transform 0.6s ease;
+            transform: scale(0);
+        }
+
+        .dua-card:hover::before {
+            transform: scale(1);
+        }
+
+        .dua-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(5, 150, 105, 0.2);
+            border-left-color: var(--accent);
+        }
+
+        .dua-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+        }
+
+        .dua-card h4 {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dua-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .arabic-dua {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            text-align: center;
+            display: block;
+            margin: 15px 0;
+            line-height: 2.5;
+            direction: rtl;
+        }
+
+        .dua-translation {
+            text-align: center;
+            font-size: 1.05rem;
+            color: #475569;
+            font-style: italic;
+            margin-top: 15px;
+            line-height: 2;
+        }
+
+        /* ========== FAQ ACCORDION ========== */
+        .accordion {
+            margin-top: 30px;
+        }
+
+        .accordion-item {
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 15px;
+        }
+
+        .accordion-header {
+            width: 100%;
+            padding: 20px 25px;
+            text-align: right;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary);
+            cursor: pointer;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            transform: translateX(-5px);
+        }
+
+        .accordion-header span {
+            font-size: 1.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active span {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #ffffff;
+        }
+
+        .accordion-content p,
+        .accordion-content ol {
+            padding: 20px 25px;
+            margin: 0;
+            line-height: 2;
+        }
+
+        .accordion-content ol {
+            padding-right: 45px;
+        }
+
+        .accordion-content li {
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        /* ========== FOOTER ========== */
+        .modern-footer {
+            background: linear-gradient(135deg, var(--primary) 0%, #043527 100%);
+            color: #ffffff;
+            padding: 0;
+            margin-top: 80px;
+            width: 100%;
+            border-radius: 80px 80px 0 0;
+            direction: rtl;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modern-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(5, 150, 105, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .footer-main {
+            padding: 80px 5% 60px 5%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1.2fr 1.2fr 1.3fr;
+            gap: 50px;
+        }
+
+        .footer-branding {
+            padding-left: 20px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .footer-logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), #f4d03f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .footer-logo-text h2 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            border: none;
+        }
+
+        .footer-logo-text p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 5px 0 0 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-description {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            color: var(--primary);
+            transform: translateY(-5px) rotate(360deg);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+
+        .footer-section h4 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            display: inline-block;
+        }
+
+        .footer-links,
+        .footer-contact {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links li,
+        .footer-contact li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+            position: relative;
+        }
+
+        .footer-links a::before {
+            content: '◄';
+            margin-left: 8px;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-right: 15px;
+        }
+
+        .footer-links a:hover::before {
+            opacity: 1;
+            margin-left: 0;
+        }
+
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.05rem;
+        }
+
+        .footer-contact li span:first-child {
+            font-size: 1.3rem;
+        }
+
+        .phone-number {
+            direction: ltr !important;
+            unicode-bidi: embed;
+            display: inline-block;
+        }
+
+        .newsletter-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1rem;
+            margin-top: 15px;
+            direction: rtl;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .newsletter-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--accent), #f4d03f);
+            color: var(--primary);
+            border: none;
+            border-radius: 30px;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .newsletter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.5);
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-bottom-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        .footer-bottom p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            opacity: 0.8;
+            margin: 5px 0;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--accent);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent), #f4d03f);
+            color: var(--primary);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.8rem;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 35px rgba(212, 175, 55, 0.6);
+        }
+
+        /* ========== RESPONSIVE DESIGN ========== */
+        @media (max-width: 992px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                left: 0;
+                background: linear-gradient(135deg, rgba(6, 78, 59, 0.98), rgba(5, 150, 105, 0.98));
+                padding: 25px 20px;
+                gap: 0;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+                animation: slideDown 0.3s ease-out;
+            }
+
+            @keyframes slideDown {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                width: 100%;
+                text-align: center;
+                padding: 15px 20px;
+                margin-bottom: 10px;
+                border-radius: 15px;
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .search-container {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            .search-box:focus {
+                width: 100%;
+            }
+
+            .header-container {
+                padding: 15px 20px;
+                flex-wrap: wrap;
+            }
+
+            .prayer-dashboard {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+
+            .namaz-detail-grid,
+            .prophet-grid,
+            .dua-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 1.6rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.5rem;
+            }
+
+            .logo-text p {
+                font-size: 0.8rem;
+            }
+
+            .nav-menu a {
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                background-attachment: scroll;
+                padding: 30px 15px;
+            }
+
+            .prayer-dashboard {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+                padding: 15px;
+            }
+
+            .prayer-time {
+                padding: 20px 15px;
+            }
+
+            .prayer-time h4 {
+                font-size: 1.2rem;
+            }
+
+            .prayer-time p {
+                font-size: 1.4rem;
+            }
+
+            section {
+                padding: 35px 25px;
+                margin-bottom: 35px;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .modern-footer {
+                border-radius: 50px 50px 0 0;
+            }
+
+            .footer-main {
+                padding: 60px 5% 40px 5%;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .footer-branding {
+                padding-left: 0;
+                text-align: center;
+            }
+
+            .footer-logo {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-section h4 {
+                text-align: center;
+                display: block;
+            }
+
+            .footer-links,
+            .footer-contact {
+                text-align: center;
+            }
+
+            .footer-links a::before {
+                display: none;
+            }
+
+            .scroll-top {
+                bottom: 20px;
+                left: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+
+            .logo-text p {
+                font-size: 0.75rem;
+            }
+
+            .header-container {
+                padding: 12px 15px;
+            }
+
+            .menu-toggle {
+                font-size: 1.5rem;
+                padding: 10px 15px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            #live-clock {
+                font-size: 2rem;
+            }
+
+            #live-date {
+                font-size: 0.9rem;
+            }
+
+            section {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 1.7rem;
+            }
+
+            .modern-footer {
+                border-radius: 30px 30px 0 0;
+                margin-top: 50px;
+            }
+
+            .footer-main {
+                padding: 40px 5% 30px 5%;
+            }
+
+            .footer-logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.6rem;
+            }
+
+            .footer-logo-text h2 {
+                font-size: 1.6rem;
+            }
+
+            .footer-section h4 {
+                font-size: 1.2rem;
+            }
+
+            .footer-description,
+            .footer-links a,
+            .footer-contact li {
+                font-size: 0.95rem;
+            }
+
+            .footer-bottom p {
+                font-size: 0.85rem;
+            }
+
+            .footer-bottom-links {
+                gap: 15px;
+            }
+
+            .social-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo-icon">☪</div>
+                <div class="logo-text">
+                    <h1>نورِ مدینہ</h1>
+                    <p>Your Islamic Guide</p>
+                </div>
+            </div>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="#namaz">نماز</a>
+                <a href="#quran">قرآن</a>
+                <a href="#prophet">سیرتِ رسول ﷺ</a>
+                <a href="#hadith-section">احادیث</a>
+                <a href="#dua">دعائیں</a>
+                <a href="#faq">سوالات</a>
+
+                <div class="search-container">
+                    <input type="text" class="search-box" placeholder="تلاش کریں..." id="searchBox">
+                    <span class="search-icon">🔍</span>
+                </div>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <div class="hero">
+        <div class="hero-content">
+            <h1>اَلصَّلٰوةُ خَيْرٌ مِّنَ النَّوْمِ</h1>
+            <div id="live-clock">00:00:00</div>
+            <div id="live-date">تاریخ لوڈ ہو رہی ہے...</div>
+
+            <div class="prayer-dashboard">
+                <div class="prayer-time" data-prayer="fajr">
+                    <h4>فجر</h4>
+                    <p>05:15</p>
+                </div>
+                <div class="prayer-time" data-prayer="sunrise">
+                    <h4>طلوع</h4>
+                    <p>06:45</p>
+                </div>
+                <div class="prayer-time" data-prayer="dhuhr">
+                    <h4>ظہر</h4>
+                    <p>12:20</p>
+                </div>
+                <div class="prayer-time" data-prayer="asr">
+                    <h4>عصر</h4>
+                    <p>04:05</p>
+                </div>
+                <div class="prayer-time" data-prayer="maghrib">
+                    <h4>مغرب</h4>
+                    <p>05:55</p>
+                </div>
+                <div class="prayer-time" data-prayer="isha">
+                    <h4>عشاء</h4>
+                    <p>07:25</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" onclick="scrollToContent()">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="container">
+
+        <!-- Hadith Section -->
+        <section id="hadith-section">
+            <h2>آج کی حدیثِ مبارک</h2>
+            <div id="hadith-box">
+                <p id="hadith-text">"حدیث لوڈ ہو رہی ہے..."</p>
+                <p id="hadith-ref"></p>
+            </div>
+        </section>
+
+        <!-- Quran Section -->
+        <section id="quran">
+            <h2>قرآنِ پاک: اللہ کی آخری کتاب</h2>
+            <p>
+                قرآنِ پاک اللہ تعالیٰ کی آخری کتاب ہے جو حضرت محمد ﷺ پر نازل ہوئی۔ یہ انسانوں کے لیے مکمل ضابطۂ حیات،
+                ہدایت اور روشنی کا سرچشمہ ہے۔ قرآن پر عمل کرنے سے انسان کو صحیح راستہ، دل کا سکون اور دنیا و آخرت کی
+                کامیابی نصیب ہوتی ہے۔
+            </p>
+
+            <div class="highlight-box">
+                <h3>قرآن کی حفاظت (اللہ کا وعدہ)</h3>
+                <span class="arabic">إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ</span>
+                <p style="text-align: center;"><strong>"بیشک ہم نے ہی اس ذکر (قرآن) کو نازل کیا ہے اور ہم ہی اس کے محافظ
+                        ہیں۔"</strong> (سورہ الحجر)</p>
+            </div>
+
+            <h3>تلاوت کی فضیلت</h3>
+            <p>
+                قرآنِ پاک کی تلاوت اللہ تعالیٰ سے قرب حاصل کرنے کا بہترین ذریعہ ہے۔ اس سے دل کو سکون، روح کو پاکیزگی اور
+                ایمان کو مضبوطی ملتی ہے۔ قرآن کی تلاوت انسان کو ہدایت، برکت اور نیکی کے راستے پر قائم رکھتی ہے۔
+            </p>
+        </section>
+
+        <!-- Prophet Section -->
+        <section id="prophet">
+            <h2>حضرت محمد ﷺ (خاتم النبیین)</h2>
+            <p>آپ ﷺ تمام جہانوں کے لیے رحمت بنا کر بھیجے گئے۔ آپ ﷺ کی زندگی کا ہر لمحہ ہمارے لیے مشعلِ راہ ہے۔</p>
+
+            <div class="highlight-box">
+                <span class="arabic">وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ</span>
+                <p style="text-align: center;"><strong>"اور (اے محبوب ﷺ) ہم نے آپ کو تمام جہانوں کے لیے رحمت بنا کر ہی
+                        بھیجا ہے۔"</strong></p>
+            </div>
+
+            <div class="prophet-grid">
+                <div class="feature-card">
+                    <h4>آپ ﷺ کا اخلاق</h4>
+                    <p>
+                        حضرت محمد ﷺ اللہ کے آخری نبی ہیں جن کی زندگی انسانیت کے لیے بہترین نمونہ ہے۔ آپ ﷺ کی تعلیمات
+                        سچائی، دیانتداری، رحمت اور حسن اخلاق پر مبنی ہیں۔
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <h4>رحمت و شفقت</h4>
+                    <p>حضرت محمد ﷺ کو رحمت للعالمین کہا جاتا ہے کیونکہ آپ کی زندگی ہر انسان، جانور اور فطرت کے ساتھ شفقت
+                        اور مہربانی کی بہترین مثال ہے۔</p>
+                </div>
+                <div class="feature-card">
+                    <h4>صادق اور امین</h4>
+                    <p>حضرت محمد ﷺ کو قریش کے لوگ ان کی سچائی اور امانت داری کی وجہ سے صادق اور امین کہتے تھے۔</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Namaz Section -->
+        <section id="namaz">
+            <h2>نماز: مومن کی معراج</h2>
+            <p>
+                نماز اسلام کا ستون ہے جو انسان کو اللہ کے قریب کرتی ہے۔ یہ روح کو سکون، دل کو روشنی اور زندگی کو ترتیب
+                دیتی ہے۔ نماز کی پابندی سے ایمان مضبوط ہوتا ہے اور گناہوں سے حفاظت ملتی ہے۔
+            </p>
+
+            <div class="namaz-detail-grid">
+                <div class="namaz-card">
+                    <h4>1. فجر (نورِ سحر)</h4>
+                    <p>فجر کی نماز دن کا بہترین آغاز ہے جو انسان کو اللہ کی پناہ میں دے دیتی ہے۔ اس کی فضیلت یہ ہے کہ یہ
+                        ایمان کو تازگی دیتی ہے اور دن بھر کی برکتوں کا سبب بنتی ہے۔</p>
+                </div>
+                <div class="namaz-card">
+                    <h4>2. ظہر (سکونِ قلب)</h4>
+                    <p>دن کی مصروفیت میں ظہر کی نماز روح کو تازگی اور سکون بخشتی ہے۔ اس کی فضیلت یہ ہے کہ یہ دل و دماغ
+                        کو سکون دیتی ہے اور اللہ کی رضا حاصل کرنے کا ذریعہ ہے۔</p>
+                </div>
+                <div class="namaz-card">
+                    <h4>3. عصر (حفاظتِ ایمان)</h4>
+                    <p>قرآن میں عصر کی نماز کی خاص تاکید آئی ہے۔ اس کی فضیلت یہ ہے کہ یہ ایمان کو مضبوط کرتی ہے اور
+                        انسان کو گناہوں سے محفوظ رکھتی ہے۔</p>
+                </div>
+                <div class="namaz-card">
+                    <h4>4. مغرب (شکر گزاری)</h4>
+                    <p>دن کے اختتام پر مغرب کی نماز اپنے خالق کے حضور شکر بجا لانے کا وقت ہے۔ اس کی فضیلت یہ ہے کہ یہ
+                        انسان کے دن بھر کے اعمال کو قبولیت کی طرف لے جاتی ہے۔</p>
+                </div>
+                <div class="namaz-card">
+                    <h4>5. عشاء (آخری پناہ)</h4>
+                    <p>پرسکون نیند اور رات بھر کی حفاظت کے لیے عشاء کی نماز آخری حاضری ہے۔ اس کی فضیلت یہ ہے کہ یہ رات
+                        کی حفاظت اور خواب میں سکون فراہم کرتی ہے۔</p>
+                </div>
+                <div class="namaz-card">
+                    <h4>6. نمازِ تہجد (روحانی بلندی)</h4>
+                    <p>رات کے پچھلے پہر اللہ سے گفتگو کا خاص وقت ہے، جو انسان کے درجات کی بلندی اور دعاؤں کی قبولیت کا
+                        ذریعہ ہے۔</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dua Section (NEW) -->
+        <section id="dua">
+            <h2>دعائیں: اللہ سے گفتگو</h2>
+            <p>
+                دعا عبادت کا مغز ہے اور اللہ تعالیٰ سے رابطے کا سب سے براہ راست ذریعہ ہے۔ دعا سے انسان اپنی ضروریات،
+                تکالیف اور خواہشات کو اللہ کے سامنے پیش کرتا ہے۔ نبی کریم ﷺ نے فرمایا: "دعا مومن کا ہتھیار ہے۔"
+            </p>
+
+            <div class="dua-grid">
+                <div class="dua-card">
+                    <div class="dua-icon">🌅</div>
+                    <h4>صبح کی دعائیں</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ</span>
+                        <p class="dua-translation">"ہم نے صبح کی اور ساری بادشاہت اللہ کی ہے۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">🌙</div>
+                    <h4>شام کی دعائیں</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ</span>
+                        <p class="dua-translation">"ہم نے شام کی اور ساری بادشاہت اللہ کی ہے۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">🍽️</div>
+                    <h4>کھانے کی دعا</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ</span>
+                        <p class="dua-translation">"اللہ کے نام سے اور اللہ کی برکت پر۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">🏠</div>
+                    <h4>گھر سے نکلتے وقت</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ</span>
+                        <p class="dua-translation">"اللہ کے نام سے، میں نے اللہ پر بھروسہ کیا۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">😴</div>
+                    <h4>سونے سے پہلے</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span>
+                        <p class="dua-translation">"اے اللہ! تیرے نام سے میں مرتا ہوں اور زندہ ہوتا ہوں۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">🌟</div>
+                    <h4>مشکل کے وقت</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ</span>
+                        <p class="dua-translation">"ہمیں اللہ کافی ہے اور وہ بہترین کارساز ہے۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">💚</div>
+                    <h4>والدین کے لیے</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</span>
+                        <p class="dua-translation">"اے میرے رب! ان دونوں پر رحم فرما جیسے انہوں نے بچپن میں میری پرورش
+                            کی۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">📖</div>
+                    <h4>علم کے لیے</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">رَبِّ زِدْنِي عِلْمًا</span>
+                        <p class="dua-translation">"اے میرے رب! میرے علم میں اضافہ فرما۔"</p>
+                    </div>
+                </div>
+
+                <div class="dua-card">
+                    <div class="dua-icon">❤️</div>
+                    <h4>معافی کی دعا</h4>
+                    <div class="dua-content">
+                        <span class="arabic-dua">أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ</span>
+                        <p class="dua-translation">"میں اللہ سے معافی مانگتا ہوں اور اس کی طرف رجوع کرتا ہوں۔"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3>دعا کی اہمیت</h3>
+                <p>
+                    حضرت محمد ﷺ نے فرمایا: "دعا عبادت کا مغز ہے" اور "اللہ کو اپنے بندے کی دعا پسند ہے۔" دعا کرتے وقت
+                    یقین رکھیں کہ اللہ سن رہا ہے اور وہ ضرور جواب دے گا۔ دعا میں عاجزی، خشوع اور دل کی گہرائی سے مانگنا
+                    چاہیے۔
+                </p>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq">
+            <h2>عام سوالات و جوابات</h2>
+            <div class="accordion">
+
+                <div class="accordion-item">
+                    <button class="accordion-header">نماز کے فرائض، ارکان اور اوقات کیا ہیں؟ <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>نماز کے فرائض اور ارکان درج ذیل ہیں:</p>
+                        <ol>
+                            <li>قیام (کھڑے ہو کر قرآن کی تلاوت)</li>
+                            <li>رکوع (جھکنا)</li>
+                            <li>سجدہ (زمین پر پیشانی رکھنا)</li>
+                            <li>تشہد اور سلام (اختتام)</li>
+                        </ol>
+                        <p>نماز کے پانچ فرض اوقات ہیں: فجر، ظہر، عصر، مغرب اور عشاء۔</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">وضو کے ارکان کیا ہیں؟ <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>وضو نماز سے پہلے جسمانی اور روحانی پاکیزگی کا عمل ہے۔</p>
+                        <ol>
+                            <li>چہرہ دھونا</li>
+                            <li>ہاتھ کہنیوں تک دھونا</li>
+                            <li>سر کا مسح کرنا</li>
+                            <li>پاؤں دھونا</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">قرآن کی اہم تعلیمات کیا ہیں؟ <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>قرآن ہمیں اللہ کی وحدانیت اور اخلاقی اصول سکھاتا ہے:</p>
+                        <ol>
+                            <li>نیکی اور اچھے اعمال کرنا</li>
+                            <li>برائی سے بچنا</li>
+                            <li>دوسروں کے ساتھ انصاف اور محبت</li>
+                            <li>اللہ کی عبادت اور شکرگزاری</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">حدیث پر عمل کرنے کے فوائد کیا ہیں؟ <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>حدیثیں پیغمبر ﷺ کے اقوال اور افعال ہیں:</p>
+                        <ol>
+                            <li>اخلاق کی بہتری</li>
+                            <li>قرآن کی سمجھ میں اضافہ</li>
+                            <li>زندگی میں سیدھا راستہ</li>
+                            <li>روحانی سکون</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-header">دعا کب اور کیسے کریں؟ <span>+</span></button>
+                    <div class="accordion-content">
+                        <p>دعا کسی بھی وقت کی جا سکتی ہے لیکن کچھ خاص اوقات ہیں:</p>
+                        <ol>
+                            <li>سجدے میں</li>
+                            <li>تہجد کے وقت</li>
+                            <li>اذان اور اقامت کے درمیان</li>
+                            <li>بارش کے وقت</li>
+                        </ol>
+                        <p>دعا کرتے وقت دل سے مانگیں، یقین رکھیں اور صبر کریں۔</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="modern-footer">
+        <div class="footer-main">
+            <div class="footer-container">
+
+                <!-- Branding Section -->
+                <div class="footer-branding">
+                    <div class="footer-logo">
+                        <div class="footer-logo-icon">☪</div>
+                        <div class="footer-logo-text">
+                            <h2>نورِ مدینہ</h2>
+                            <p>Your Islamic Guide</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        امتِ مسلمہ کے لیے مستند اسلامی معلومات اور سیرتِ رسول ﷺ کی روشنی میں زندگی گزارنے کا ایک جامع
+                        مرکز۔ ہمارا مقصد دین کی صحیح تعلیمات کو آسان انداز میں پہنچانا ہے۔
+                    </p>
+                    <div class="social-links">
+                        <div class="social-icon" onclick="openSocial('facebook')" title="Facebook">f</div>
+                        <div class="social-icon" onclick="openSocial('twitter')" title="Twitter">𝕏</div>
+                        <div class="social-icon" onclick="openSocial('youtube')" title="YouTube">▶</div>
+                        <div class="social-icon" onclick="openSocial('instagram')" title="Instagram">📷</div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-section">
+                    <h4>فوری روابط</h4>
+                    <ul class="footer-links">
+                        <li><a href="#namaz">نماز کی رہنمائی</a></li>
+                        <li><a href="#quran">تلاوتِ قرآن</a></li>
+                        <li><a href="#hadith-section">احادیثِ مبارکہ</a></li>
+                        <li><a href="#prophet">سیرتِ رسول ﷺ</a></li>
+                        <li><a href="#dua">دعائیں</a></li>
+                        <li><a href="#faq">عام سوالات</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-section">
+                    <h4>رابطہ کریں</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span>📧</span>
+                            <span>info@noor-madina.com</span>
+                        </li>
+                        <li>
+                            <span>📞</span>
+                            <span class="phone-number">+92 300 1234567</span>
+                        </li>
+                        <li>
+                            <span>📍</span>
+                            <span>فیضانِ مدینہ، ملتان، پاکستان</span>
+                        </li>
+                        <li>
+                            <span>⏰</span>
+                            <span>24/7 دستیاب</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-section">
+                    <h4>نیوز لیٹر</h4>
+                    <div class="newsletter-section">
+                        <p style="font-size: 0.95rem; line-height: 1.8; margin-bottom: 10px;">
+                            روزانہ کی دعائیں، احادیث اور اسلامی معلومات حاصل کرنے کے لیے سبسکرائب کریں۔
+                        </p>
+                        <input type="email" class="newsletter-input" placeholder="اپنا ای میل درج کریں"
+                            id="newsletterEmail">
+                        <button class="newsletter-btn" id="newsletterBtn">سبسکرائب کریں</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p>&copy; 2025 نورِ مدینہ | تمام حقوق محفوظ ہیں</p>
+                <div class="footer-bottom-links">
+                    <a href="#privacy">رازداری کی پالیسی</a>
+                    <a href="#terms">شرائط و ضوابط</a>
+                    <a href="#contact">رابطہ</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top">↑</button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== LIVE CLOCK & DATE ==========
+        function updateClock() {
+            const now = new Date();
+
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+
+            document.getElementById('live-clock').textContent = timeString;
+
+            const days = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
+            const months = ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'];
+
+            const dayName = days[now.getDay()];
+            const date = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+
+            const dateString = `${dayName}، ${date} ${monthName} ${year}`;
+            document.getElementById('live-date').textContent = dateString;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+
+
+        // ========== HADITH SYSTEM ==========
+        const hadithCollection = [
+            {
+                text: "نماز مومن کی معراج ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "مسکرانا صدقہ ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "بہترین انسان وہ ہے جو لوگوں کے لیے زیادہ نفع بخش ہو۔",
+                ref: "مسند احمد"
+            },
+            {
+                text: "جنت ماں کے قدموں تلے ہے۔",
+                ref: "مسند احمد"
+            },
+            {
+                text: "سب سے بہتر صدقہ وہ ہے جو تنگ دستی میں دیا جائے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جو شخص اپنے بھائی کی حاجت میں ہو، اللہ اس کی حاجت میں ہوتا ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "نیک کلمہ بھی صدقہ ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "علم حاصل کرنا ہر مسلمان مرد اور عورت پر فرض ہے۔",
+                ref: "سنن ابن ماجہ"
+            },
+            {
+                text: "جو شخص اللہ کے راستے میں ایک قدم چلتا ہے، اللہ اس کے لیے جنت میں سو درجے بلند کرتا ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "بہترین جہاد اپنے نفس کے خلاف جہاد ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جو شخص اللہ اور آخرت کے دن پر ایمان رکھتا ہے وہ اچھی بات کرے یا خاموش رہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "بندے کا کوئی عمل اللہ کو نماز سے زیادہ محبوب نہیں۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "جو شخص صبح کی نماز پڑھتا ہے وہ اللہ کی پناہ میں ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "تمہارا بہترین دن جمعہ کا دن ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "رمضان کا روزہ دس مہینوں کے برابر ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "صدقہ دینے والے پر اللہ کی رحمت ہوتی ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "نیکی یہ ہے کہ تم لوگوں کے ساتھ وہی سلوک کرو جو اپنے لیے پسند کرتے ہو۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "اللہ طاقتور سے زیادہ کمزور مومن کو پسند کرتا ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "غصے میں فیصلہ نہ کرو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جس نے کسی مسلمان کی مشکل دور کی، اللہ اس کی مشکل دور کرے گا۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "سچائی نیکی کی طرف لے جاتی ہے اور نیکی جنت کی طرف۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جھوٹ گناہ کی طرف لے جاتا ہے اور گناہ جہنم کی طرف۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "قرآن پڑھو کیونکہ یہ قیامت کے دن اپنے پڑھنے والوں کی شفاعت کرے گا۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "جو شخص قرآن کا ایک حرف پڑھتا ہے اسے دس نیکیاں ملتی ہیں۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "تم میں سے بہترین وہ ہے جو قرآن سیکھے اور سکھائے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "والدین کی خدمت جہاد سے افضل ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "اپنے والدین کے ساتھ نرمی سے پیش آؤ۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "بیوی سے اچھا سلوک کرنا افضل ترین عمل ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "تم میں سے بہترین وہ ہے جو اپنے گھر والوں کے لیے بہتر ہو۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "پڑوسی کے حقوق کا خیال رکھو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "مہمان نوازی ایمان کی علامت ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "یتیم کی کفالت کرنے والا اور میں جنت میں اس طرح ہوں گے جیسے دو انگلیاں۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "بیوہ اور مسکین کی مدد کرنے والا اللہ کے راستے میں جہاد کرنے والے کی طرح ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "صبر نصف ایمان ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "شکر کرنے والا مومن اللہ کو بہت پسند ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "توکل کرنے والے پر اللہ کافی ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "دعا عبادت کا مغز ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "جو اللہ سے مانگے، اللہ ضرور دیتا ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "اللہ شرمانے والا اور کریم ہے، بندہ جب ہاتھ اٹھائے تو انہیں خالی نہیں لوٹاتا۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "استغفار کرنے والے کے لیے اللہ ہر تنگی سے راستہ نکال دیتا ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "صبح و شام استغفار کرنا بہترین عمل ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "سبحان اللہ کہنا درخت لگانے سے بہتر ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "لا الہ الا اللہ کہنا سب سے افضل ذکر ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "درود شریف پڑھنے والے پر اللہ دس رحمتیں نازل فرماتا ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "جمعہ کے دن کثرت سے درود پڑھو۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "صبح و شام کی تسبیحات پڑھنا بہترین حفاظت ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "سونے سے پہلے آیت الکرسی پڑھو، اللہ کا فرشتہ تمہاری حفاظت کرے گا۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "گھر میں سورہ بقرہ پڑھو، شیطان داخل نہیں ہوتا۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "تہجد کی نماز شب کی بہترین عبادت ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "رات کی آخری تہائی میں اللہ آسمان دنیا پر نازل ہوتا ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "چاشت کی نماز پڑھنا افضل ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "فرض نماز کے بعد نوافل سب سے بہتر ہیں۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "اذان اور اقامت کے درمیان دعا رد نہیں ہوتی۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "سجدے میں دعا قبول ہوتی ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "جمعہ کی نماز باجماعت پڑھنا ضروری ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "باجماعت نماز اکیلے پڑھنے سے ستائیس گنا افضل ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "عورتوں کے لیے گھر میں نماز پڑھنا افضل ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "وضو کو اچھی طرح کرنا نصف ایمان ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "وضو کرنے سے گناہ جھڑ جاتے ہیں۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "مسواک کرنا سنت ہے اور اللہ کو بہت پسند ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "صفائی نصف ایمان ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "پاکیزگی ایمان کا حصہ ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "نیکی کا حکم دینا اور برائی سے روکنا ایمان کا حصہ ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "جو برائی دیکھے تو ہاتھ سے روکے، نہ ہو سکے تو زبان سے، نہ ہو سکے تو دل سے برا جانے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "مومن وہ ہے جس سے لوگ محفوظ رہیں۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "مسلمان وہ ہے جس کی زبان اور ہاتھ سے دوسرے مسلمان محفوظ رہیں۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "ایمان کی ستر سے زائد شاخیں ہیں۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "حیا ایمان کا حصہ ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "راستے سے تکلیف دہ چیز ہٹانا بھی صدقہ ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "ہر نیکی صدقہ ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "اپنے بھائی کی مدد کرو چاہے ظالم ہو یا مظلوم۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "ظلم سے بچو، کیونکہ قیامت کے دن ظلم تاریکی ہوگا۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "حسد نیکیوں کو اس طرح کھا جاتا ہے جیسے آگ لکڑی کو۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "تکبر کرنے والا جنت میں داخل نہ ہوگا۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "عاجزی اختیار کرو، اللہ تمہیں بلند کرے گا۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "غصہ کو پی جانے والے کو اللہ پسند کرتا ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "طاقتور وہ نہیں جو پہلوان ہو، بلکہ وہ جو غصے میں اپنے آپ کو قابو میں رکھے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "درگزر کرنے والے کو اللہ عزت دیتا ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "معاف کرنے والا اللہ کے قریب ہوتا ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "صلہ رحمی کرنے والے کو اللہ برکت دیتا ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "رشتے داروں سے تعلق توڑنے والا جنت میں نہ جائے گا۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "یتیموں کے ساتھ نرمی کرو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "مساکین کو کھانا کھلانا افضل عمل ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "بھوکے کو کھانا کھلانا صدقہ ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "پیاسے کو پانی پلانا بڑا ثواب ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جانوروں پر رحم کرو، اللہ تم پر رحم کرے گا۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "ایک عورت کو پیاسی بلی کو پانی پلانے پر جنت مل گئی۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جانوروں کو تکلیف نہ دو۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "تمام مخلوق اللہ کا کنبہ ہے۔",
+                ref: "بیہقی"
+            },
+            {
+                text: "نرمی کرنے والے پر اللہ رحم کرتا ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "نرمی ہر چیز کو زینت دیتی ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "سختی ہر چیز کو بگاڑ دیتی ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "خوش اخلاقی جنت میں لے جانے والی چیز ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "بہترین مسلمان وہ ہے جس کا اخلاق اچھا ہو۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "میں اچھے اخلاق کی تکمیل کے لیے بھیجا گیا ہوں۔",
+                ref: "مؤطا امام مالک"
+            },
+            {
+                text: "بدگمانی سے بچو، یہ سب سے جھوٹی بات ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "ٹوہ میں مت لگو۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "حسد نہ کرو۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "ایک دوسرے سے دشمنی نہ رکھو۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "آپس میں بھائی بھائی بن جاؤ۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "مسلمان مسلمان کا بھائی ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "اپنے بھائی پر ظلم نہ کرو اور نہ اسے بے یار و مددگار چھوڑو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جو اپنے بھائی کی ضرورت پوری کرے، اللہ اس کی ضرورت پوری کرتا ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "چغل خوری کرنے والا جنت میں نہ جائے گا۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "غیبت کرنا حرام ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "غیبت مردہ بھائی کا گوشت کھانے کی طرح ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "جھوٹی گواہی دینے والا بڑا گنہگار ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "امانت ادا کرو اور خیانت نہ کرو۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "وعدہ پورا کرو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جھوٹا وعدہ منافقت کی علامت ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "منافق کی تین علامتیں ہیں: بات کرے تو جھوٹ بولے، وعدہ کرے تو خلاف ورزی کرے، امانت رکھی جائے تو خیانت کرے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "دو منہ رکھنے والا قیامت کے دن سب سے بدتر ہوگا۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "سلام کو عام کرو۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "سلام کرنے والا غرور سے بری ہے۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "چھوٹا بڑے کو سلام کرے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "سوار پیدل کو سلام کرے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "مصافحہ کرنے سے گناہ جھڑ جاتے ہیں۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "مسکرا کر ملنا صدقہ ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "بیمار کی عیادت کرنا سنت ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جنازے میں شرکت کرنا حق ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "چھینک آئے تو الحمدللہ کہو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "چھینکنے والے کو یرحمک اللہ کہو۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "صبر کا پھل میٹھا ہوتا ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "مصیبت پر صبر کرنے والے کے لیے جنت ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "جس کی آزمائش ہو اور وہ صبر کرے تو اللہ اسے بدلہ دیتا ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "اللہ جسے چاہتا ہے آزماتا ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "مومن کا معاملہ عجیب ہے، ہر حال میں اس کے لیے خیر ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "مصیبت میں انا للہ و انا الیہ راجعون کہو۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "شکر کرنے والے کے لیے نعمتوں میں اضافہ ہوتا ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "جو لوگوں کا شکر نہیں کرتا وہ اللہ کا بھی شکر نہیں کرتا۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "نعمت پر شکر فرض ہے۔",
+                ref: "صحیح بخاری"
+            },
+            {
+                text: "اللہ کی نعمتوں پر غور کرو۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "اپنے سے کم کو دیکھو، زیادہ کو نہیں۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "قناعت سب سے بڑا خزانہ ہے۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "حلال رزق کمانا فرض ہے۔",
+                ref: "بیہقی"
+            },
+            {
+                text: "حلال کھاؤ اور حلال کماؤ۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "رزق حلال سے دعا قبول ہوتی ہے۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "حرام مال کی دعا قبول نہیں ہوتی۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "سود کھانے والا اور کھلانے والا دونوں لعنتی ہیں۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "رشوت دینے والا اور لینے والا دونوں جہنم میں ہیں۔",
+                ref: "ترمذی شریف"
+            },
+            {
+                text: "دھوکہ دینے والا ہم میں سے نہیں۔",
+                ref: "صحیح مسلم"
+            },
+            {
+                text: "ناپ تول میں کمی نہ کرو۔",
+                ref: "ابوداؤد"
+            },
+            {
+                text: "تجارت میں سچائی سے کام لو۔",
+                ref: "ترمذی شریف"
+             },
+            
+        ]
+        function getDayOfYear() {
+            const now = new Date();
+            const start = new Date(now.getFullYear(), 0, 0);
+            const diff = now - start;
+            const oneDay = 1000 * 60 * 60 * 24;
+            return Math.floor(diff / oneDay);
+        }
+
+        function displayHadith() {
+            const dayIndex = getDayOfYear() % hadithCollection.length;
+            const hadith = hadithCollection[dayIndex];
+
+            document.getElementById('hadith-text').textContent = hadith.text;
+            document.getElementById('hadith-ref').textContent = `📖 ${hadith.ref}`;
+        }
+
+        displayHadith();
+
+        function checkMidnight() {
+            const now = new Date();
+            if (now.getHours() === 0 && now.getMinutes() === 0) {
+                displayHadith();
+            }
+        }
+
+        setInterval(checkMidnight, 60000);
+
+
+        // ========== MOBILE MENU ==========
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                menuToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+            });
+
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 992) {
+                        navMenu.classList.remove('active');
+                        menuToggle.textContent = '☰';
+                    }
+                });
+            });
+        }
+
+
+        // ========== SEARCH ==========
+        const searchBox = document.getElementById('searchBox');
+        if (searchBox) {
+            searchBox.addEventListener('input', (e) => {
+                const searchTerm = e.target.value.toLowerCase().trim();
+                if (searchTerm === '') return;
+
+                const sections = document.querySelectorAll('section');
+                let found = false;
+
+                sections.forEach(section => {
+                    const text = section.textContent.toLowerCase();
+                    if (text.includes(searchTerm) && !found) {
+                        section.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        found = true;
+                    }
+                });
+            });
+        }
+
+
+        // ========== SCROLL TO CONTENT ==========
+        function scrollToContent() {
+            const firstSection = document.querySelector('.container');
+            if (firstSection) {
+                firstSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+
+        // ========== SCROLL TO TOP ==========
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        if (scrollTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.add('visible');
+                } else {
+                    scrollTopBtn.classList.remove('visible');
+                }
+            });
+
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+
+        // ========== FAQ ACCORDION ==========
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const isActive = header.classList.contains('active');
+
+                document.querySelectorAll('.accordion-header').forEach(h => {
+                    h.classList.remove('active');
+                    h.nextElementSibling.style.maxHeight = null;
+                });
+
+                if (!isActive) {
+                    header.classList.add('active');
+                    content.style.maxHeight = content.scrollHeight + 'px';
+                }
+            });
+        });
+
+
+        // ========== PRAYER TIME HIGHLIGHT ==========
+        function highlightCurrentPrayer() {
+            const now = new Date();
+            const currentTime = now.getHours() * 60 + now.getMinutes();
+
+            const prayerTimes = [
+                { name: 'fajr', time: 5 * 60 + 15 },
+                { name: 'sunrise', time: 6 * 60 + 45 },
+                { name: 'dhuhr', time: 12 * 60 + 20 },
+                { name: 'asr', time: 16 * 60 + 5 },
+                { name: 'maghrib', time: 17 * 60 + 55 },
+                { name: 'isha', time: 19 * 60 + 25 }
+            ];
+
+            let currentPrayer = null;
+            for (let i = 0; i < prayerTimes.length; i++) {
+                if (currentTime >= prayerTimes[i].time) {
+                    currentPrayer = prayerTimes[i].name;
+                }
+            }
+
+            document.querySelectorAll('.prayer-time').forEach(el => {
+                el.style.background = 'rgba(255, 255, 255, 0.08)';
+                el.style.border = '2px solid rgba(255, 255, 255, 0.1)';
+            });
+
+            if (currentPrayer) {
+                const currentElement = document.querySelector(`[data-prayer="${currentPrayer}"]`);
+                if (currentElement) {
+                    currentElement.style.background = 'rgba(212, 175, 55, 0.3)';
+                    currentElement.style.border = '2px solid var(--accent)';
+                }
+            }
+        }
+
+        setInterval(highlightCurrentPrayer, 60000);
+        highlightCurrentPrayer();
+
+
+        // ========== SOCIAL MEDIA ==========
+        function openSocial(platform) {
+            const urls = {
+                facebook: 'https://facebook.com',
+                twitter: 'https://twitter.com',
+                youtube: 'https://youtube.com',
+                instagram: 'https://instagram.com'
+            };
+            if (urls[platform]) {
+                window.open(urls[platform], '_blank');
+            }
+        }
+
+
+        // ========== NEWSLETTER ==========
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        const newsletterInput = document.getElementById('newsletterEmail');
+
+        if (newsletterBtn && newsletterInput) {
+            newsletterBtn.addEventListener('click', () => {
+                const email = newsletterInput.value.trim();
+
+                if (email === '') {
+                    alert('براہ کرم اپنا ای میل درج کریں');
+                    return;
+                }
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    alert('براہ کرم صحیح ای میل درج کریں');
+                    return;
+                }
+
+                alert('شکریہ! آپ کا اندراج کامیاب ہو گیا ہے ✓');
+                newsletterInput.value = '';
+            });
+        }
+
+
+        // ========== SMOOTH SCROLLING ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+
+        // ========== SCROLL ANIMATION ==========
+        function revealOnScroll() {
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+
+                if (sectionTop < windowHeight - 100) {
+                    section.style.opacity = '1';
+                    section.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+        });
+
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+
+        // ========== PRAYER TIME CLICK ==========
+        document.querySelectorAll('.prayer-time').forEach(prayer => {
+            prayer.addEventListener('click', function () {
+                const prayerName = this.querySelector('h4').textContent;
+                const prayerTime = this.querySelector('p').textContent;
+                alert(`${prayerName} کا وقت: ${prayerTime}`);
+            });
+        });
+
+
+        console.log('%c نورِ مدینہ | Noor-e-Madina ', 'background: #064e3b; color: #d4af37; font-size: 20px; padding: 10px;');
+        console.log('Website developed with ❤️ for the Muslim Ummah');
+    </script>
+
+</body>
+
+</html>
